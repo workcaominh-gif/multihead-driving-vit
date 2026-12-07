@@ -6,5 +6,5 @@ release/
 *.mlpackage
 __pycache__/
 .venv/
-work/
-data/
+/work/
+/data/
