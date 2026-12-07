@@ -6,7 +6,49 @@ One ViT-S video trunk with many driving heads on top: metric depth, object boxes
 
 ## Demo
 
-![all heads on a Waymo validation drive](media/v6_heads_waymo_val.gif)
+<!-- inline-videos -->
+These play right here on GitHub (smaller copies; the full-quality files are in `media/`).
+
+**V6 heads waymo val** ([full-quality file](media/v6_heads_waymo_val.mp4))
+
+https://github.com/user-attachments/assets/f2dd72dd-06df-44c5-bcba-f40bb52041ab
+
+**the same V6 heads on a BDD100K validation drive** ([full-quality file](media/v6_heads_bdd_val.mp4))
+
+https://github.com/user-attachments/assets/4a3bb6ee-2c0d-4037-8105-5b8f288cf73e
+
+**one cut-in drive replayed through six checkpoints, V2 epoch 1 to V5, with the encoder-feature panel** ([full-quality file](media/latent_story_cut_in_v2_to_v5.mp4))
+
+https://github.com/user-attachments/assets/dfede7fc-3030-4d35-ad70-9145dc5dec0a
+
+**V7 epoch 18 "reality view" render of a dense-city drive (heads drawn into a top-down chase view)** ([full-quality file](media/v7_ep18_reality_view_waymo_dense_city.mp4))
+
+https://github.com/user-attachments/assets/9503c57f-f944-4e6d-8f64-b53da71954d1
+
+**V7.5, 20 s of the author's own drive in Ho Chi Minh City (District 1 to Tan Binh), single forward pass** ([full-quality file](media/v7_5_reality_view_own_drive_q1.mp4))
+
+https://github.com/user-attachments/assets/1f42d5c3-9302-4f12-8506-04448683f115
+
+**Heads waymo val** ([full-quality file](media/heads_waymo_val.mp4))
+
+https://github.com/user-attachments/assets/92dfaea7-005d-4d5e-90fe-aaf1e2ac128d
+
+**Heads bdd val** ([full-quality file](media/heads_bdd_val.mp4))
+
+https://github.com/user-attachments/assets/2d0c8aab-3a68-4510-a176-1dd53d0d9380
+
+**Latent evolution** ([full-quality file](media/latent_evolution.mp4))
+
+https://github.com/user-attachments/assets/18ed1c25-bd42-4364-b1f4-73faaab107dd
+
+**Reality v6 vn q1 tanbinh** ([full-quality file](media/reality_v6_vn_q1_tanbinh.mp4))
+
+https://github.com/user-attachments/assets/1651b3e7-1e99-4283-b59a-6a3cfcc4b4e0
+
+**Reality v7 dense city** ([full-quality file](media/reality_v7_dense_city.mp4))
+
+https://github.com/user-attachments/assets/95bd1eb4-2745-485c-8aac-8175e2f1a086
+
 
 Hero video: [media/v6_heads_waymo_val.mp4](media/v6_heads_waymo_val.mp4). All heads of V6 drawn on a 20 s Waymo validation drive: boxes with distance, lanes and drivable area, path, brake probability. Footage: Waymo Open Dataset (non-commercial, credit Waymo).
 
@@ -23,7 +65,6 @@ These five files are on the owner's cloud drive and are copied into `media/` by 
 
 Also in `media/` (V5 renders):
 
-![heads on a Waymo validation drive, V5](media/preview_heads_waymo.gif)
 
 - [heads_waymo_val.mp4](media/heads_waymo_val.mp4): all heads (V5) on a Waymo validation drive (Waymo Open Dataset, non-commercial, credit Waymo).
 - [heads_bdd_val.mp4](media/heads_bdd_val.mp4): all heads (V5) on a BDD100K validation clip (credit BDD100K).
