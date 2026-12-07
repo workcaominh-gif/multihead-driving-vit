@@ -1,0 +1,11 @@
+# Versions recorded in the export notes (docs/hydra_full_export.md): torch 2.15 (CPU build) and coremltools 9.0 on Python 3.12.
+# Versions of the other packages were not recorded for the training runs (unverified); they are listed unpinned.
+torch==2.15.*
+coremltools==9.0
+numpy
+opencv-python
+timm
+gsplat
+scipy
+scikit-learn
+pandas
