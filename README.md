@@ -6,10 +6,27 @@ One ViT-S video trunk with many driving heads on top: metric depth, object boxes
 
 ## Demo
 
-![heads on a Waymo validation drive](media/preview_heads_waymo.gif)
+![all heads on a Waymo validation drive](media/v6_heads_waymo_val.gif)
 
-- [heads_waymo_val.mp4](media/heads_waymo_val.mp4): all heads on a Waymo validation drive (Waymo Open Dataset, non-commercial, credit Waymo).
-- [heads_bdd_val.mp4](media/heads_bdd_val.mp4): all heads on a BDD100K validation clip (credit BDD100K).
+Hero video: [media/v6_heads_waymo_val.mp4](media/v6_heads_waymo_val.mp4). All heads of V6 drawn on a 20 s Waymo validation drive: boxes with distance, lanes and drivable area, path, brake probability. Footage: Waymo Open Dataset (non-commercial, credit Waymo).
+
+### More demos
+
+| Video | What it shows | Footage |
+|---|---|---|
+| [v6_heads_bdd_val.mp4](media/v6_heads_bdd_val.mp4) | the same V6 heads on a BDD100K validation drive | BDD100K val (credit BDD100K) |
+| [latent_story_cut_in_v2_to_v5.mp4](media/latent_story_cut_in_v2_to_v5.mp4) | one cut-in drive replayed through six checkpoints, V2 epoch 1 to V5, with the encoder-feature panel | Waymo val |
+| [v7_ep18_reality_view_waymo_dense_city.mp4](media/v7_ep18_reality_view_waymo_dense_city.mp4) | V7 epoch 18 "reality view" render of a dense-city drive (heads drawn into a top-down chase view) | Waymo val |
+| [v7_5_reality_view_own_drive_q1.mp4](media/v7_5_reality_view_own_drive_q1.mp4) | V7.5, 20 s of the author's own drive in Ho Chi Minh City (District 1 to Tan Binh), single forward pass | the author's own recording |
+
+These five files are on the owner's cloud drive and are copied into `media/` by the release script (`media/DRIVE_MEDIA_WANTED.txt`).
+
+Also in `media/` (V5 renders):
+
+![heads on a Waymo validation drive, V5](media/preview_heads_waymo.gif)
+
+- [heads_waymo_val.mp4](media/heads_waymo_val.mp4): all heads (V5) on a Waymo validation drive (Waymo Open Dataset, non-commercial, credit Waymo).
+- [heads_bdd_val.mp4](media/heads_bdd_val.mp4): all heads (V5) on a BDD100K validation clip (credit BDD100K).
 - [latent_evolution.mp4](media/latent_evolution.mp4): the same Waymo drive replayed at successive training checkpoints, with the encoder-feature panel.
 - [reality_v6_vn_q1_tanbinh.mp4](media/reality_v6_vn_q1_tanbinh.mp4): V6 on the author's own drive in Ho Chi Minh City (District 1 to Tan Binh).
 - [reality_v7_dense_city.mp4](media/reality_v7_dense_city.mp4): V7 reality-view render, probably of a Waymo validation drive (same 18.3 s length as the Waymo clip; source not re-checked, unverified).
@@ -113,30 +130,32 @@ flowchart LR
 
 ## How to run
 
-The training data and weights are not included, so end-to-end runs need your own copy of Waymo Open (registered) and BDD100K. What runs on a plain machine:
+The training data and weights are not included, so end-to-end runs need your own copy of Waymo Open (registered) and BDD100K and, for the weights, the gated release. What runs on a plain machine (Python 3, standard library only; checked on 7 December 2026 in a clean shell):
 
 ```bash
-# per-head scoreboard tool and the committed scoreboard (Python stdlib only)
-sh scripts/show_scoreboard.sh
-python3 src/multihead/head_tracker.py --add RESULT.json --tag v7.3_ep04 --split locked_test --report
+# per-head scoreboard tool and the committed scoreboard
+sh scripts/show_scoreboard.sh        # prints the tool's usage, then the first 60 lines of docs/head_scoreboard.md
+python3 src/multihead/head_tracker.py --add RESULT.json --tag v7.3_ep04 --split locked_test --report   # RESULT.json = your own eval output
 ```
 
-With a GPU and the data (layout and flags in the file headers; **not tested after extraction** because no PyTorch install was available on the extraction machine, so treat import paths as unverified):
+With a GPU and the data (layout and flags in the file headers). On 7 December every script below was byte-compiled and its `--help` printed with torch 2.15.0 on a Mac; none of them was run on data after the extraction, so a full training or evaluation run is (unverified):
 
 ```bash
 pip install -r requirements.txt
-git clone https://github.com/OpenGVLab/VideoMAEv2 && cp VideoMAEv2/models/modeling_finetune.py work/
+git clone https://github.com/OpenGVLab/VideoMAEv2 && cp VideoMAEv2/models/modeling_finetune.py work/   # VideoMAE V2 network definition (gt_job_v7.sh also fetches it with wget)
 cd src/multihead
 python gt_pack_waymo.py --help      # pack Waymo camera+LiDAR ground truth into shards
 python gt_pack_bdd.py --help        # pack BDD100K shards
-sh gt_job_v7.sh                     # V7 training driver (paths are under work/ and data/)
+sh gt_job_v7.sh                     # V7 training driver, GPU box; paths are under work/ and data/ (see its header for the environment variables)
 python gt_eval7.py --help           # locked-test eval, feeds head_tracker.py
-python convert_hydra_full.py --help # Core ML export (resolution 2)
+python convert_hydra_full.py --help # Core ML export (resolution 2); needs coremltools
 ```
+
+To use the released weights, request the gated file (see Checkpoints), pass it as `--ckpt` to `gt_eval7.py` (`gt_eval.load_ema` detects the `v75` key in the bundle and attaches the private heads, see the docstring of `src/multihead/v75_bundle.py`; the bundle contents are in `docs/v7_5_manifest.json`). Not run here (unverified).
 
 ## Checkpoints
 
-The V7.5 bundle (86.6 MB, sha256 `68392507...2235fe5`) is **gated**: available on Hugging Face after confirming Waymo Open Dataset registration. Full table in [CHECKPOINTS.md](CHECKPOINTS.md). The weights may not be used to operate a vehicle.
+Weights are not in git. The final model `v7_5.pt` (86.6 MB, sha256 in [CHECKPOINTS.md](CHECKPOINTS.md)) is trained on Waymo Open and is therefore **gated**: it goes to a gated Hugging Face repository (access after confirming Waymo Open Dataset registration), not to the public GitHub Release. The GitHub Release [v1.0](https://github.com/workcaominh-gif/multihead-driving-vit/releases/tag/v1.0) carries only the checksums and a pointer to the gated repository. The per-epoch trunk checkpoint (V7 epoch 18) is listed in `release/DRIVE_CHECKPOINTS_WANTED.txt` as gated too. The weights may not be used to operate a vehicle.
 
 ## Data and licences
 

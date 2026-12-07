@@ -1,0 +1,5 @@
+2026-11-24_v6_waymo-val_all-heads_20s.mp4 | media/v6_heads_waymo_val.mp4 | gif | 0 | 0
+2026-11-24_v6_bdd-val_all-heads_20s.mp4 | media/v6_heads_bdd_val.mp4 | nogif | 0 | 0
+2026-11-24_v2-v5_waymo-val_latent-story-08-cut-in_small.mp4 | media/latent_story_cut_in_v2_to_v5.mp4 | nogif | 0 | 0
+2026-11-24_v7_dense-city-ep18_reality-view_20s.mp4 | media/v7_ep18_reality_view_waymo_dense_city.mp4 | nogif | 0 | 0
+2026-11-25_v7-5_vn-q1-tanbinh_tesla-reality-view_preview-20s-v2.mp4 | media/v7_5_reality_view_own_drive_q1.mp4 | nogif | 0 | 0

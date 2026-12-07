@@ -1,0 +1,2 @@
+world_gt/v7/run/ema_ep18.pt | v7_ep18_trunk_ema_fp16.pt | slim=none | fp16 | gated
+# The final bundle v7_5.pt (86.6 MB) is not in the Drive listing of 7 Dec; it exists on the Mac at edge/v75/v7_5.pt of the private repo (sha256 in CHECKPOINTS.md) and is gated too.
